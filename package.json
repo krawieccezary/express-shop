@@ -1,0 +1,25 @@
+{
+  "name": "task_1",
+  "version": "1.0.0",
+  "description": "",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "nodemon ./src/app.js & npm run scss-watch",
+    "scss-watch": "sass --watch src/scss:public/css"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@types/node": "^22.9.1",
+    "body-parser": "^1.20.3",
+    "express": "^4.21.1",
+    "liquid-express-views": "^1.0.8",
+    "liquidjs": "^10.19.0",
+    "nodemon": "^3.1.7",
+    "uuid": "^11.0.3"
+  },
+  "devDependencies": {
+    "sass": "^1.81.0"
+  }
+}

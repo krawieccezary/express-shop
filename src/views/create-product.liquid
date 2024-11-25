@@ -1,0 +1,16 @@
+{% layout "main-layout.liquid" %}
+
+{% block styles %}
+  <link rel="stylesheet" href="css/form.css">
+{% endblock %}
+
+{% block content %}
+  <main>
+    <h1>Create product</h1>
+
+    <form action="/admin/create-product" method="POST">
+      <input type="text" name="name" /> 
+      <button type="submit">Create</button>
+    </form>
+  </main>
+{% endblock %}

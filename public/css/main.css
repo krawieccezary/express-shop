@@ -1,0 +1,29 @@
+body {
+  margin: 0;
+  padding: 0;
+}
+
+main {
+  padding: 20px;
+}
+
+.main-header {
+  background-color: #000000;
+}
+
+.main-header__nav {
+  padding: 10px;
+}
+
+.main-header__nav-items {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 10px;
+  list-style: none;
+}
+
+.main-header__nav-item {
+  color: #ffffff;
+  text-decoration: none;
+}

@@ -1,0 +1,21 @@
+{% layout "main-layout.liquid" %}
+
+{% block styles %}
+  <link rel="stylesheet" href="css/products.css">
+{% endblock %}
+
+{% block content %}
+  <main>
+    {% if products.length %}
+      <div class="products">
+        {% for product in products %}
+          <div class="product">
+            {{ product.name }}
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <h1>Products not found</h1>
+    {% endif %}
+  </main>
+{% endblock %}
