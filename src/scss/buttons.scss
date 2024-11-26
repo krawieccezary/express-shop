@@ -1,0 +1,31 @@
+@use 'variables' as var;
+
+.btn {
+  border-radius: 3px;
+  font-size: 16px;
+  padding: 10px 20px;
+  background-color: unset;
+  cursor: pointer;
+
+  &--primary {
+    border: 1px solid var.$black;
+    background-color: var.$black;
+    color: var.$white;
+
+    &:hover {
+      background-color: var.$white;
+      color: var.$black;
+    }
+  }
+
+  &--action {
+    border: 1px solid var.$accent-color;
+    background-color: var.$accent-color;
+    color: var.$white;
+
+    &:hover {
+      background-color: var.$white;
+      color: var.$black;
+    }
+  }
+}

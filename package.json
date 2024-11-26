@@ -5,12 +5,14 @@
   "main": "app.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "nodemon ./src/app.js & npm run scss-watch",
-    "scss-watch": "sass --watch src/scss:public/css"
+    "start": "nodemon ./src/app.js & npm run scss-watch & npm run browsersync",
+    "scss-watch": "sass --watch src/scss:public/css",
+    "browsersync": "browser-sync start --proxy 'localhost:3000' --files 'public/css/*.css'"
   },
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@fortawesome/fontawesome-free": "^6.7.1",
     "@types/node": "^22.9.1",
     "body-parser": "^1.20.3",
     "express": "^4.21.1",
@@ -20,6 +22,7 @@
     "uuid": "^11.0.3"
   },
   "devDependencies": {
+    "browser-sync": "^3.0.3",
     "sass": "^1.81.0"
   }
 }

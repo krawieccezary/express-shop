@@ -1,10 +1,19 @@
 body {
   margin: 0;
   padding: 0;
+  font-family: "Lato", sans-serif;
 }
 
 main {
   padding: 20px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.center {
+  text-align: center;
 }
 
 .main-header {
@@ -12,7 +21,7 @@ main {
 }
 
 .main-header__nav {
-  padding: 10px;
+  padding: 20px;
 }
 
 .main-header__nav-items {
@@ -27,3 +36,31 @@ main {
   color: #ffffff;
   text-decoration: none;
 }
+
+.btn {
+  border-radius: 3px;
+  font-size: 16px;
+  padding: 10px 20px;
+  background-color: unset;
+  cursor: pointer;
+}
+.btn--primary {
+  border: 1px solid #000;
+  background-color: #000;
+  color: #fff;
+}
+.btn--primary:hover {
+  background-color: #fff;
+  color: #000;
+}
+.btn--action {
+  border: 1px solid rgb(182, 125, 20);
+  background-color: rgb(182, 125, 20);
+  color: #fff;
+}
+.btn--action:hover {
+  background-color: #fff;
+  color: #000;
+}
+
+/*# sourceMappingURL=main.css.map */

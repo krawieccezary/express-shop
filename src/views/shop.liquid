@@ -1,17 +1,15 @@
 {% layout "main-layout.liquid" %}
 
 {% block styles %}
-  <link rel="stylesheet" href="css/products.css">
+  <link rel="stylesheet" href="/css/products.css">
 {% endblock %}
 
 {% block content %}
   <main>
-    {% if products.length %}
+    {% if products.length > 0 %}
       <div class="products">
         {% for product in products %}
-          <div class="product">
-            {{ product.name }}
-          </div>
+          {% render '_product.liquid', product: product %}
         {% endfor %}
       </div>
     {% else %}

@@ -1,0 +1,27 @@
+.btn {
+  border-radius: 3px;
+  font-size: 16px;
+  padding: 10px 20px;
+  background-color: unset;
+  cursor: pointer;
+}
+.btn--primary {
+  border: 1px solid #000;
+  background-color: #000;
+  color: #fff;
+}
+.btn--primary:hover {
+  background-color: #fff;
+  color: #000;
+}
+.btn--action {
+  border: 1px solid rgb(182, 125, 20);
+  background-color: rgb(182, 125, 20);
+  color: #fff;
+}
+.btn--action:hover {
+  background-color: #fff;
+  color: #000;
+}
+
+/*# sourceMappingURL=buttons.css.map */

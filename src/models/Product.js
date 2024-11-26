@@ -23,9 +23,8 @@ module.exports = class Product {
   save() {
     Product.fetchProducts(products => {
       products.push(this);
-      fs.writeFile(productsPath, JSON.stringify(products), (err) => {
-        console.log(err);
-      });
+      console.log(products);
+      fs.writeFile(productsPath, JSON.stringify(products), (err) => {});
     });
   }
 
