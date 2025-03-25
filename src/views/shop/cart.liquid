@@ -1,0 +1,54 @@
+{%  layout 'shop-layout.liquid' %}
+
+
+{% block styles %}
+  <link rel="stylesheet" href="/shop/css/cart.css"/>
+  <link rel="stylesheet" href="/shop/css/form.css"/>
+{% endblock %}
+
+{% block content %}
+
+<div id="cart-app"></div>
+
+    <table class="cart__table">
+      <thead class="cart__table-header">
+        <tr>
+          <th></th>
+          <th>Name</th>
+          <th>Price</th>
+          <th>Quantity</th>
+          <th>Total Price</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in cartItems %}
+          <tr class="cart__item">
+            <td><img class="cart__item-image" src="{{ item.product.imageUrl }}" /></td>
+            <td>{{ item.product.name }}</td>
+            <td>{{ item.price }} PLN</td>
+            <td><input type="number" value="{{ item.quantity }}" class="form__field-input" /></td>
+            <td>{{ item.quantity | times: item.price }} PLN</td>
+            <td>
+              <i class="fa-solid fa-trash"></i>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="cart__summary">
+      <div class="cart__summary-inner">
+        <div class="form__field">
+          <input class="form__field-input" placeholder="Discount Code" />
+        </div>
+        <button class="btn btn--primary">Checkout</button>
+      </div>
+    </div>
+{% endblock %}
+
+{% block javascript %}
+
+{% comment %} <script type="module" src="http://localhost:5173/vue/cart.js"></script> {% endcomment %}
+  <script type="module" src="{{ '/vue/cart.js' |  asset_url }}"></script>
+{% endblock %}

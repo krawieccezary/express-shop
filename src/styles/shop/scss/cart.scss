@@ -1,0 +1,45 @@
+.cart__table {
+  width: 100%;
+  border-collapse: collapse;
+
+  &-header {
+    background-color: #000000;
+    color: #ffffff;
+    text-align: left;
+    padding: 10px;
+
+    th {
+      padding: 10px 0;
+    }
+  }
+
+  td {
+    padding: 10px 0;
+  }
+
+  .form__field-input {
+    max-width: 100px;
+  }
+}
+
+.cart__item {
+  border-bottom: 1px solid rgb(228, 224, 224);
+  margin-bottom: 10px;
+
+  &-image {
+    max-width: 100px;
+  }
+}
+
+.cart__summary {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 30px;
+
+  &-inner {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 300px;
+  }
+}

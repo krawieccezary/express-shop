@@ -1,0 +1,33 @@
+{% layout "shop-layout.liquid" %}
+
+{% block styles %}
+  <link rel="stylesheet" href="/shop/css/form.css">
+{% endblock %}
+
+{% block content %}
+  <h1 class="page-header">{{ pageTitle }}</h1>
+  <form class="form" action="/signup" method="POST">
+    <div class="form__field">
+      <label class="form__field-label" for="name">Name</label>
+      <input class="form__field-input" type="text" id="name" name="name" required>
+    </div>
+    <div class="form__field">
+      <label class="form__field-label" for="surname">Surname</label>
+      <input class="form__field-input" type="text" id="surname" name="surname" required>
+    </div>
+    <div class="form__field">
+      <label class="form__field-label" for="email">Email</label>
+      <input class="form__field-input" type="email" id="email" name="email" required>
+    </div>
+    <div class="form__field">
+      <label class="form__field-label" for="password">Password</label>
+      <input class="form__field-input" type="password" id="password" name="password" required>
+    </div>
+    <div class="form__field">
+      <label class="form__field-label" for="password_confirm">Confirm Password</label>
+      <input class="form__field-input" type="password" id="password_confirm" name="password_confirm" required>
+    </div>
+    <button class="btn btn--action" type="submit">Sign up</button>
+    <a class="center mt-2" href="/login">Login</a>
+  </form>
+{% endblock %}

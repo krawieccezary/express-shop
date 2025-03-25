@@ -1,0 +1,26 @@
+{% layout "admin-layout.liquid" %}
+
+{% block content %}
+  <h1 class="text-gray-900 dark:text-white text-xl font-bold">{{ pageTitle }}</h1>
+
+  <form class="form w-100" action="{% if product %}/admin/products/{{ product.id }}/edit{% else %}/admin/products/add{% endif %}" method="POST">
+    <div class="mb-2">
+      <label class="block text-gray-900 dark:text-white" for="name">Nazwa</label>
+      <input class="block border rounded-md" type="text" name="name" id="name" {% if product %} value="{{ product.name }}" {% endif %}/> 
+    </div>
+    <div class="mb-2">
+      <label class="block text-gray-900 dark:text-white" for="imageUrl">Zdjęcie</label>
+      <input class="block border rounded-md" type="text" name="imageUrl" id="imageUrl" {% if product %} value="{{ product.imageUrl }}" {% endif %}/> 
+    </div>
+    <div class="mb-2">
+      <label class="block text-gray-900 dark:text-white" for="price">Cena</label>
+      <input class="block border rounded-md" type="text" name="price" id="price" {% if product %} value="{{ product.price }}" {% endif %}/> 
+    </div>
+    <div class="mb-2">
+      <label class="block text-gray-900 dark:text-white" for="description">Opis</label>
+      <textarea class="block border rounded-md" name="description" id="description" rows="5">{% if product %} {{ product.description }} {% endif %}</textarea>
+    </div>
+      {% if product %}<input type="hidden" name="productId" value="{{ product.id }}" />{% endif %}
+      <button class="btn-primary">{% if product %} Save {% else %} Add {% endif %}</button>
+  </form>
+{% endblock %}

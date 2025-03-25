@@ -1,0 +1,41 @@
+.cart__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.cart__table-header {
+  background-color: #000000;
+  color: #ffffff;
+  text-align: left;
+  padding: 10px;
+}
+.cart__table-header th {
+  padding: 10px 0;
+}
+.cart__table td {
+  padding: 10px 0;
+}
+.cart__table .form__field-input {
+  max-width: 100px;
+}
+
+.cart__item {
+  border-bottom: 1px solid rgb(228, 224, 224);
+  margin-bottom: 10px;
+}
+.cart__item-image {
+  max-width: 100px;
+}
+
+.cart__summary {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 30px;
+}
+.cart__summary-inner {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 300px;
+}
+
+/*# sourceMappingURL=cart.css.map */

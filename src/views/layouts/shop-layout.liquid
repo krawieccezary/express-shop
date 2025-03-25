@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ pageTitle }}</title>
+    <link rel="stylesheet" href="/shop/css/main.css">
+    <link rel="stylesheet" href="/fontawesome/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+    {% block styles %}{% endblock %}
+  </head>
+  <body>
+    <header class="main-header">
+      <nav class="main-header__nav">
+        <ul class="main-header__nav-items">
+          <li><a class="main-header__nav-item" href="/">Shop</a></li>
+          <li><a class="main-header__nav-item main-header__nav-item--active" href="/admin">Admin</a></li>
+        </ul>
+      </nav>
+      <nav class="main-header__nav">
+        <ul class="main-header__nav-items">
+          {% if user %}
+            <li><a class="main-header__nav-item" href="/profile"><i class="fa-solid fa-user"></i></a></li>
+          {% else %}
+            <li><a class="main-header__nav-item" href="/login"><i class="fa-solid fa-right-to-bracket"></i></a></li>
+          {% endif %}
+          <li>
+            <a id="headerCart" class="main-header__nav-item header__cart__quantity" href="/cart">
+              <i class="fa-solid fa-cart-shopping"></i>
+              <span id="headerCartQuantity" class="header__cart__quantity-badge">{{ cartItemsQuantity }}</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+    
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+
+    {% block javascript %}{% endblock %}
+  </body>
+</html>

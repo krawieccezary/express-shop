@@ -1,0 +1,154 @@
+/* 1. Use a more-intuitive box-sizing model */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* 2. Remove default margin */
+* {
+  margin: 0;
+}
+
+body {
+  /* 3. Add accessible line-height */
+  line-height: 1.5;
+  /* 4. Improve text rendering */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 5. Improve media defaults */
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* 6. Inherit fonts for form controls */
+input, button, textarea, select {
+  font: inherit;
+}
+
+/* 7. Avoid text overflows */
+p, h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+}
+
+/* 8. Improve line wrapping */
+p {
+  text-wrap: pretty;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  text-wrap: balance;
+}
+
+/*
+  9. Create a root stacking context
+*/
+#root, #__next {
+  isolation: isolate;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Lato", sans-serif;
+}
+
+main {
+  padding: 20px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  color: inherit;
+}
+
+.center {
+  text-align: center;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.mt-2 {
+  margin-top: 20px;
+}
+
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  background-color: #000000;
+}
+
+.main-header__nav {
+  padding: 20px;
+}
+
+.main-header__nav-items {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 10px;
+  list-style: none;
+}
+
+.main-header__nav-item {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+.header__cart__quantity {
+  position: relative;
+}
+
+.header__cart__quantity-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  bottom: -7px;
+  right: -7px;
+  background-color: rgb(182, 125, 20);
+  border-radius: 50%;
+  width: 17px;
+  height: 17px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.page-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.btn {
+  border-radius: 3px;
+  font-size: 16px;
+  padding: 10px 20px;
+  background-color: unset;
+  cursor: pointer;
+}
+.btn--primary {
+  border: 1px solid #000;
+  background-color: #000;
+  color: #fff;
+}
+.btn--primary:hover {
+  background-color: #fff;
+  color: #000;
+}
+.btn--action {
+  border: 1px solid rgb(182, 125, 20);
+  background-color: rgb(182, 125, 20);
+  color: #fff;
+}
+.btn--action:hover {
+  background-color: #fff;
+  color: #000;
+}
+
+/*# sourceMappingURL=main.css.map */

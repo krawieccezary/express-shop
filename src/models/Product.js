@@ -1,50 +1,31 @@
-const fs = require('fs');
-const path = require('path');
+const { Sequelize, DataTypes } = require('sequelize');
 
-const uuid = require('uuid');
+const sequelize = require('../utils/database');
 
-const productsPath = path.join(path.dirname(require.main.filename), 'data', 'products.json');
-
-module.exports = class Product {
-  #id;
-  #name;
-  #imageUrl;
-  #description;
-  #price;
-
-  constructor(name, imageUrl, description, price) {
-    this.#id = uuid.v4();
-    this.#name = name;
-    this.#imageUrl = imageUrl;
-    this.#description = description;
-    this.#price = price;
+const Product = sequelize.define('product', {
+  id: {
+    type: DataTypes.UUID,
+    defaultValue: Sequelize.UUIDV4,
+    allowNull: false,
+    primaryKey: true,
+  },
+  name: {
+    type: DataTypes.STRING,
+    allowNull: false
+  },
+  imageUrl: {
+    type: DataTypes.STRING,
+    allowNull: false
+  },
+  description: {
+    type: DataTypes.STRING,
+    allowNull: false
+  },
+  price: {
+    type: DataTypes.INTEGER,
+    allowNull: false
   }
+});
 
-  save() {
-    Product.fetchProducts(products => {
-      products.push(this);
-      console.log(products);
-      fs.writeFile(productsPath, JSON.stringify(products), (err) => {});
-    });
-  }
 
-  static fetchProducts(cb) {
-    fs.readFile(productsPath, (err, data) => {
-      if (!err) {
-        return cb(JSON.parse(data));
-      }
-
-      return cb([]);
-    })
-  }
-
-  toJSON() {
-    return {
-      id: this.#id,
-      name: this.#name,
-      imageUrl: this.#imageUrl,
-      description: this.#description,
-      price: this.#price,
-    };
-  }
-}
+module.exports = Product;

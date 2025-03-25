@@ -4,25 +4,41 @@
   "description": "",
   "main": "app.js",
   "scripts": {
+    "dev": "node ./src/assets/vue/node_modules/vite/bin/vite.js dev",
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "nodemon ./src/app.js & npm run scss-watch & npm run browsersync",
-    "scss-watch": "sass --watch src/scss:public/css",
-    "browsersync": "browser-sync start --proxy 'localhost:3000' --files 'public/css/*.css'"
+    "start": "nodemon --env-file=.env ./src/app.cjs & npm run scss-watch & npm run tailwind-watch & npm run browsersync",
+    "scss-watch": "sass --watch ./src/styles/shop/scss:./public/shop/css",
+    "tailwind-watch": "npx tailwindcss -i ./src/styles/admin/styles.css -o ./public/admin/css/styles.css --watch",
+    "browsersync": "browser-sync start --no-notify --no-open --proxy 'localhost:3000' --files 'public/**/css/*.css' './src/views'"
   },
   "author": "",
   "license": "ISC",
   "dependencies": {
     "@fortawesome/fontawesome-free": "^6.7.1",
-    "@types/node": "^22.9.1",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "bcrypt": "^5.1.1",
     "body-parser": "^1.20.3",
+    "dotenv": "^16.4.7",
     "express": "^4.21.1",
+    "express-session": "^1.18.1",
     "liquid-express-views": "^1.0.8",
     "liquidjs": "^10.19.0",
+    "mysql2": "^3.11.5",
     "nodemon": "^3.1.7",
-    "uuid": "^11.0.3"
+    "sequelize": "^6.37.5",
+    "ts-node": "^10.9.2",
+    "uuid": "^11.0.3",
+    "vite": "^6.2.1"
   },
   "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.2",
     "browser-sync": "^3.0.3",
-    "sass": "^1.81.0"
+    "prettier": "^3.4.1",
+    "prettier-plugin-tailwindcss": "^0.6.9",
+    "sass": "^1.81.0",
+    "sequelize-cli": "^6.6.2",
+    "tailwindcss": "^3.4.13",
+    "typescript": "^5.7.2"
   }
 }
