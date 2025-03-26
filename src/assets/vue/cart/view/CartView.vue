@@ -1,5 +1,5 @@
 <template>
-  <div>vue dascxz</div>
+  <div>vue dascxza1</div>
 </template>
 
 <script>
