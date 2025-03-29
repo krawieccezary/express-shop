@@ -13,6 +13,7 @@ const errorController = require('./controllers/error');
 
 const database = require('./utils/database');
 const sessionMiddleware = require('./middleware/sessionMiddleware');
+const authorize = require('./middleware/authMiddleware');
 
 const app = express();
 const isDev = process.env.NODE_ENV !== 'production';
@@ -92,7 +93,7 @@ CartItem.belongsTo(Product);
   app.use(express.static(path.join(__dirname, '..', 'public')))
   app.use('/fontawesome', express.static(path.join(__dirname, '..', 'node_modules/@fortawesome/fontawesome-free')));
 
-  app.use('/admin', adminRoutes);
+  app.use('/admin', authorize('admin'), adminRoutes);
   app.use(frontRoutes);
   app.use(authRoutes);
 
@@ -106,5 +107,5 @@ CartItem.belongsTo(Product);
       console.error('Błąd synchronizacji bazy danych:', err);
     });
 
-  app.listen(3000)
+  app.listen(3100)
 })();
