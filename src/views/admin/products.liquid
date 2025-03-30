@@ -41,6 +41,7 @@
                       <div class="flex gap-4">
                         <form action="/admin/products/{{ product.id }}/delete" method="POST">
                           <button class="hover:text-slate-700 hover:dark:text-white"><i class="fa-solid fa-trash"></i></button>
+                          <input type="hidden" name="_csrfToken" value="{{ csrfToken }}" />
                         </form>
                         <a href="/admin/products/{{ product.id }}/edit" class="hover:text-slate-700 hover:dark:text-white"><i class="fa-solid fa-pen"></i></a>
                       </div>

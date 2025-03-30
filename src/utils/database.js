@@ -6,12 +6,24 @@ const sequelize = new Sequelize(
   process.env.DATABASE_PASSWORD, {
     host: process.env.DATABASE_HOST,
     dialect: process.env.DATABASE_DIALECT,
+    logging: (msg) => {
+      if (!process.env.SEQUELIZE_LOGGING) {
+        return;
+      }
+
+      if (
+        msg.startsWith("Executing (default): SELECT")
+        || msg.startsWith("Executing (default): SHOW INDEX FROM")
+      ) {
+        return;
+      }
+      
+      console.log("SEQUELIZE LOG:", msg);
+    }
 });
 
 try {
-  sequelize.authenticate().then(() => {
-    console.log('Connection has been established successfully.');
-  });
+  sequelize.authenticate();
 } catch (error) {
   console.error('Unable to connect to the database:', error);
 }

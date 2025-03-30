@@ -22,5 +22,6 @@
     </div>
       {% if product %}<input type="hidden" name="productId" value="{{ product.id }}" />{% endif %}
       <button class="btn-primary">{% if product %} Save {% else %} Add {% endif %}</button>
+      <input type="hidden" name="_csrfToken" value="{{ csrfToken }}" />
   </form>
 {% endblock %}

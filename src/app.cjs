@@ -14,6 +14,7 @@ const errorController = require('./controllers/error');
 const database = require('./utils/database');
 const sessionMiddleware = require('./middleware/sessionMiddleware');
 const authorize = require('./middleware/authMiddleware');
+const csrf = require('./middleware/csrfProtection');
 
 const app = express();
 const isDev = process.env.NODE_ENV !== 'production';
@@ -93,16 +94,15 @@ CartItem.belongsTo(Product);
   app.use(express.static(path.join(__dirname, '..', 'public')))
   app.use('/fontawesome', express.static(path.join(__dirname, '..', 'node_modules/@fortawesome/fontawesome-free')));
 
+  app.use(csrf);
+
   app.use('/admin', authorize('admin'), adminRoutes);
   app.use(frontRoutes);
   app.use(authRoutes);
 
   app.use('/', errorController.get404);
 
-  database.sync({ force: false })  // Sprawdź czy tabele są zsynchronizowane
-    .then(() => {
-      console.log('Baza danych została zsynchronizowana');
-    })
+  database.sync({ force: false })
     .catch(err => {
       console.error('Błąd synchronizacji bazy danych:', err);
     });
