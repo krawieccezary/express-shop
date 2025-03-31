@@ -19,6 +19,11 @@ exports.postLogin = async (req, res, next) => {
   const user = await User.findOne({ where: { email: req.body.email }});
   
   if (!user) {
+    req.session.flash = {
+      message: 'Email or password is incorrect',
+      type: 'error'
+    }
+
     return res.redirect('/login');
   }
 
@@ -26,8 +31,18 @@ exports.postLogin = async (req, res, next) => {
 
   if (isPasswordCorrect) {
     req.session.user = user.toJSON();
+
+    req.session.flash = {
+      message: 'Success login',
+      type: 'success'
+    }
     
     return res.redirect('/');
+  }
+
+  req.session.flash = {
+    message: 'Email or password is incorrect',
+    type: 'error'
   }
 
   return res.redirect('/login');

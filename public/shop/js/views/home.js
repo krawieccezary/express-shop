@@ -6,8 +6,9 @@ document.addEventListener('DOMContentLoaded', () => {
     button.addEventListener('click', () => {
       const productId = button.dataset.productId;
       const quantity = button.dataset.quantity;
+      const csrfToken = document.getElementById('csrfToken').value;
       
-      addToCart(productId, quantity)
+      addToCart(productId, quantity, csrfToken)
         .then(({ cartItemsQuantity }) => {
           const headerCart = new HeaderCart();
           headerCart.updateCartQuantity(cartItemsQuantity);

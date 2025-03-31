@@ -15,6 +15,7 @@ const database = require('./utils/database');
 const sessionMiddleware = require('./middleware/sessionMiddleware');
 const authorize = require('./middleware/authMiddleware');
 const csrf = require('./middleware/csrfProtection');
+const flashMessageMiddleware = require('./middleware/flashMessageMiddleware');
 
 const app = express();
 const isDev = process.env.NODE_ENV !== 'production';
@@ -23,7 +24,7 @@ const liquidEngine = new Liquid({
   cache: !isDev,
   layouts: './src/views/layouts',
   partials: [
-    './src/views/components'
+    './src/views/shop/components'
   ]
 });
 
@@ -95,6 +96,7 @@ CartItem.belongsTo(Product);
   app.use('/fontawesome', express.static(path.join(__dirname, '..', 'node_modules/@fortawesome/fontawesome-free')));
 
   app.use(csrf);
+  app.use(flashMessageMiddleware);
 
   app.use('/admin', authorize('admin'), adminRoutes);
   app.use(frontRoutes);

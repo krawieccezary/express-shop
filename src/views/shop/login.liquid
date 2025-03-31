@@ -6,6 +6,9 @@
 
 {% block content %}
   <h1 class="page-header">{{ pageTitle }}</h1>
+  
+  {% render '_notification.liquid', flash: flash %}
+
   <form class="form" action="/login" method="POST">
     <div class="form__field">
       <label class="form__field-label" for="email">Email</label>

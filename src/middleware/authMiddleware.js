@@ -1,7 +1,6 @@
 module.exports = (role = null) => {
   return (req, res, next) => {
     if (!req.session.user) {
-      // return res.redirect('/login');
       return res.redirect('/login');
     }
 

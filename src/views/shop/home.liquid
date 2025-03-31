@@ -5,15 +5,19 @@
 {% endblock %}
 
 {% block content %}
-    {% if products.length > 0 %}
-      <div class="products">
-        {% for product in products %}
-          {% render '_product.liquid', product: product %}
-        {% endfor %}
-      </div>
-    {% else %}
-      <h1>Products not found</h1>
-    {% endif %}
+  {% render '_notification.liquid', flash: flash %}
+
+  {% if products.length > 0 %}
+    <div class="products">
+      {% for product in products %}
+        {% render '_product.liquid', product: product %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <h1>Products not found</h1>
+  {% endif %}
+
+  <input type="hidden" id="csrfToken" value="{{ csrfToken }}" />
 {% endblock %}
 
 {% block javascript %}

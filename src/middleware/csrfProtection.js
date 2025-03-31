@@ -12,11 +12,13 @@ module.exports = (req, res, next) => {
   }
 
   if (req.method === 'POST') {
-    if (!req.body._csrfToken) {
-      return res.status(403).send('CSRF token not found');
+    const csrfToken = req.headers['csrf-token'] || req.body._csrfToken;
+
+    if (!csrfToken) {
+      return res.status(403).send('CSRF token is missing');
     }
     
-    if (!tokens.verify(req.session.csrfSecret, req.body._csrfToken)) {
+    if (!tokens.verify(req.session.csrfSecret, csrfToken)) {
       return res.status(403).send('Invalid CSRF token');
     }
   }
