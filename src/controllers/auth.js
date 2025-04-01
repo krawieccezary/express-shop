@@ -1,5 +1,6 @@
 const bcrypt = require('bcrypt');
 
+const transporter = require('../utils/transporter');
 const User = require('../models/User');
 const UserRoles = require("../enums/userRoles");
 
@@ -17,6 +18,19 @@ exports.getSignup = (req, res, next) => {
 
 exports.postLogin = async (req, res, next) => {
   const user = await User.findOne({ where: { email: req.body.email }});
+
+  transporter.sendMail({
+    from: 'webmaster@localhost',
+    to: req.body.email,
+    subject: 'Login',
+    text: `Hello ${user.name} ${user.surname}, you logged in successfully`,
+    html: `<h1>Hello ${user.name} ${user.surname}, you logged in successfully</h1>`
+  }).then(() => {
+    console.log('Email sent');
+  }
+  ).catch(err => {
+    console.error('Error sending email:', err);
+  });
   
   if (!user) {
     req.session.flash = {
