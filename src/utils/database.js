@@ -14,6 +14,7 @@ const sequelize = new Sequelize(
       if (
         msg.startsWith("Executing (default): SELECT")
         || msg.startsWith("Executing (default): SHOW INDEX FROM")
+        || msg.startsWith("Executing (default): UPDATE `Sessions` SET")
       ) {
         return;
       }

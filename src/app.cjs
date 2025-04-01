@@ -3,7 +3,6 @@ const path = require('path');
 const express = require('express');
 const bodyParser = require('body-parser');
 const { Liquid } = require('liquidjs');
-const session = require('express-session');
 const { createServer } = require('vite');
 
 const adminRoutes = require('./routes/admin');
@@ -12,6 +11,7 @@ const authRoutes = require('./routes/auth');
 const errorController = require('./controllers/error');
 
 const database = require('./utils/database');
+const session = require('./utils/session');
 const sessionMiddleware = require('./middleware/sessionMiddleware');
 const authorize = require('./middleware/authMiddleware');
 const csrf = require('./middleware/csrfProtection');
@@ -71,12 +71,7 @@ CartItem.belongsTo(Product);
   app.set('views', './src/views');
   app.set('view engine', 'liquid');
 
-  app.use(session({
-    secret: 'my secret',
-    resave: false,
-    saveUninitialized: false
-  }));
-
+  app.use(session);
   app.use(sessionMiddleware.loadCartItemsQuantity);
 
   app.use((req, res, next) => {
