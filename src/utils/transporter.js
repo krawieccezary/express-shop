@@ -1,6 +1,6 @@
 const nodemailer = require('nodemailer');
 
-module.exports = nodemailer.createTransport({
+const transporter = nodemailer.createTransport({
   host: 'localhost',   
   port: 1025,          
   secure: false,      
@@ -9,3 +9,21 @@ module.exports = nodemailer.createTransport({
     pass: 'pass'
   }
 });
+
+const sendMail = async (recipientEmail, subject, text, html) => {
+  return transporter.sendMail({
+    from: 'webmaster@localhost',
+    to: recipientEmail,
+    subject: subject,
+    text: text,
+    html: html
+  })
+  .catch(err => {
+    console.error('Error sending email:', err);
+  });
+}
+
+module.exports = {
+  transporter,
+  sendMail
+}

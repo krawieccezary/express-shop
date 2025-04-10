@@ -28,6 +28,19 @@ const User = sequelize.define('user', {
   roles: {
     type: DataTypes.JSON,
     allowNull: false
+  },
+  active: {
+    type: DataTypes.BOOLEAN,
+    allowNull: false,
+    defaultValue: false
+  },
+  token: {
+    type: DataTypes.STRING,
+    allowNull: true
+  },
+  token_expires_at: {
+    type: DataTypes.DATE,
+    allowNull: true
   }
 });
 

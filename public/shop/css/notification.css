@@ -1,4 +1,9 @@
 .notification {
+  position: absolute;
+  top: 10vh;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
   background-color: rgb(182, 125, 20);
   color: #fff;
   padding: 10px 20px;
@@ -7,12 +12,36 @@
   margin: 20px auto;
   max-width: 600px;
   width: 90%;
+  opacity: 0;
+  pointer-events: none;
+  animation: fade-animation 1.5s ease-in-out;
 }
 .notification--success {
   background-color: #28a745;
 }
 .notification--error {
   background-color: #dc3545;
+}
+
+@keyframes fade-animation {
+  0% {
+    pointer-events: all;
+    transform: translateX(-50%) translateY(-25px);
+    opacity: 0;
+  }
+  30% {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+  75% {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+  100% {
+    pointer-events: none;
+    transform: translateX(-50%) translateY(25px);
+    opacity: 0;
+  }
 }
 
 /*# sourceMappingURL=notification.css.map */

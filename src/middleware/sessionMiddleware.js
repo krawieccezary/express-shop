@@ -10,6 +10,10 @@ const loadCartItemsQuantity = async (req, res, next) => {
   const cart = await user.getCart({
     include: [{ model: CartItem }]
   })
+
+  if (!cart) {
+    return next();
+  }
   
   const cartItemsQuantity = cart.toJSON().cartItems.reduce((total, item) => {
     return total + item.quantity;
