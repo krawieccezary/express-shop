@@ -1,6 +1,7 @@
 const { Sequelize, DataTypes } = require('sequelize');
 
 const sequelize = require('../utils/database');
+const UserRoles = require('../enums/userRoles');
 
 const User = sequelize.define('user', {
   id: {
@@ -43,5 +44,9 @@ const User = sequelize.define('user', {
     allowNull: true
   }
 });
+
+User.prototype.isAdmin = function() {
+  return Array.isArray(this.roles) && this.roles.includes(UserRoles.ADMIN);
+};
 
 module.exports = User;

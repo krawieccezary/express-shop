@@ -79,6 +79,7 @@ CartItem.belongsTo(Product);
       ...liquidEngine.options.globals,
       currentPath: req.path,
       user: req.session?.user,
+      isUserAdmin: req.session?.isUserAdmin,
       cartItemsQuantity: req.session?.cartItemsQuantity
     };
 

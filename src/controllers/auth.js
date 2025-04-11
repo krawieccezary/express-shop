@@ -33,6 +33,7 @@ exports.postLogin = async (req, res, next) => {
   const isPasswordCorrect = await bcrypt.compare(req.body.password, user.password);
 
   if (isPasswordCorrect) {
+    req.session.isUserAdmin = user.isAdmin();
     req.session.user = user.toJSON();
 
     req.session.flash = {
@@ -241,7 +242,7 @@ exports.postLogout = (req, res, next) => {
       return res.redirect('/profile');
     }
 
-    return res.redirect('/login');
+    return res.redirect('/');
   });
 }
 

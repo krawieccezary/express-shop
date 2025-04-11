@@ -17,7 +17,9 @@
       <nav class="main-header__nav">
         <ul class="main-header__nav-items">
           <li><a class="main-header__nav-item" href="/">Shop</a></li>
-          <li><a class="main-header__nav-item main-header__nav-item--active" href="/admin">Admin</a></li>
+          {% if user and isUserAdmin %}
+            <li><a class="main-header__nav-item main-header__nav-item--active" href="/admin">Admin</a></li>
+          {% endif %}
         </ul>
       </nav>
       <nav class="main-header__nav">
