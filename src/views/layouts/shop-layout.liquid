@@ -23,7 +23,20 @@
       <nav class="main-header__nav">
         <ul class="main-header__nav-items">
           {% if user %}
-            <li><a class="main-header__nav-item" href="/profile"><i class="fa-solid fa-user"></i></a></li>
+            <li>
+              <div class="main-header__nav-item">
+                <i class="fa-solid fa-user"></i>
+                <ul class="main-header__submenu">
+                  <li class="main-header__submenu-item"><a class="main-header__submenu-link" href="/profile">Profile</a></li>
+                  <li class="main-header__submenu-item">
+                    <form action="/logout" method="POST">
+                      <button class="btn--link main-header__submenu-link" type="submit">Logout</button>
+                      <input type="hidden" name="_csrfToken" value="{{ csrfToken }}">
+                    </form>
+                  </li>
+                </ul>
+              </div>
+            </li>
           {% else %}
             <li><a class="main-header__nav-item" href="/login"><i class="fa-solid fa-right-to-bracket"></i></a></li>
           {% endif %}

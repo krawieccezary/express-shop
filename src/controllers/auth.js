@@ -228,3 +228,22 @@ exports.postResetPassword = async (req, res, next) => {
 
   return res.redirect('/login');
 }
+
+
+exports.postLogout = (req, res, next) => {
+  req.session.destroy((err) => {
+    if (err) {
+      req.session.flash = {
+        message: 'Error logging out',
+        type: 'error'
+      }
+
+      return res.redirect('/profile');
+    }
+
+    return res.redirect('/login');
+  });
+}
+
+
+

@@ -28,4 +28,11 @@
       color: var.$black;
     }
   }
+
+  &--link {
+    background-color: unset;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+  }
 }
