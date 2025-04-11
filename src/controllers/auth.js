@@ -7,13 +7,13 @@ const User = require('../models/User');
 const UserRoles = require("../enums/userRoles");
 
 exports.getLogin = (req, res, next) => {
-  return res.render('shop/login', {
+  return res.render('shop/auth/login', {
     pageTitle: 'Login'
   });
 }
 
 exports.getSignup = (req, res, next) => {
-  return res.render('shop/signup', {
+  return res.render('shop/auth/signup', {
     pageTitle: 'Signup'
   })
 }
@@ -76,7 +76,7 @@ exports.postSignup = async (req, res, next) => {
   try {
     await sendMail(
       user.email, 
-      'Login', 
+      'Confirm email', 
       `You must confirm your email by clicking on the link below: ${process.env.APP_URL}/confirm-email/${token}`,
     );
   } catch (error) {
@@ -90,10 +90,20 @@ exports.getConfirmEmail = async (req, res, next) => {
   const user = await User.findOne({ where: { token: req.params.token }});
 
   if (!user) {
+    req.session.flash = {
+      message: 'Token is invalid',
+      type: 'error'
+    }
+
     return res.redirect('/login');
   }
 
   if (user.token_expires_at < new Date()) {
+    req.session.flash = {
+      message: 'Token is expired',
+      type: 'error'
+    }
+
     return res.redirect('/login');
   }
 
@@ -104,6 +114,115 @@ exports.getConfirmEmail = async (req, res, next) => {
 
   req.session.flash = {
     message: 'Email confirmed',
+    type: 'success'
+  }
+
+  return res.redirect('/login');
+}
+
+exports.getForgotPassword = (req, res, next) => {
+  return res.render('shop/auth/forgot-password', {
+    pageTitle: 'Forgot Password'
+  });
+}
+
+exports.postForgotPassword = async (req, res, next) => {
+  const user = await User.findOne({ where: { email: req.body.email }});
+
+  if (user) {
+    const token = crypto.randomBytes(32).toString('hex'); 
+    const tokenExpiresAt = new Date(Date.now() + 1000 * 60 * 60);
+
+    user.token = token;
+    user.token_expires_at = tokenExpiresAt;
+    await user.save();
+    
+    try {
+      await sendMail(
+        user.email, 
+        'Reset password', 
+        `You must reset your password by clicking on the link below: ${process.env.APP_URL}/reset-password/${token}`
+      );
+    } catch (error) {
+      req.session.flash = {
+        message: 'Error sending email',
+        type: 'error'
+      }
+    }
+  }
+
+  req.session.flash = {
+    message: 'If email is registered, you will receive an email to reset your password',
+    type: 'success'
+  }
+
+  return res.redirect('/forgot-password');
+}
+
+exports.getResetPassword = async (req, res, next) => {
+  const user = await User.findOne({ where: { token: req.params.token }});
+
+  if (!user) {
+    req.session.flash = {
+      message: 'Token is invalid',    
+      type: 'error'
+    }
+
+    return res.redirect('/forgot-password');
+  }
+
+  if (user.token_expires_at < new Date()) {
+    req.session.flash = {
+      message: 'Token is expired',
+      type: 'error'
+    }
+
+    return res.redirect('/forgot-password');
+  }
+
+  return res.render('shop/auth/reset-password', {
+    pageTitle: 'Reset Password',
+    token: req.params.token
+  });
+}
+
+exports.postResetPassword = async (req, res, next) => {
+  if (req.body.password !== req.body.password_confirm) {
+    req.session.flash = {
+      message: 'Passwords do not match',  
+      type: 'error'
+    }
+
+    return res.redirect(`/reset-password/${req.body.token}`)
+  }
+
+  const user = await User.findOne({ where: { token: req.body.token }});
+
+  if (!user) {
+    req.session.flash = {
+      message: 'Token is invalid',  
+      type: 'error'
+    }
+
+    return res.redirect('/forgot-password');
+  }
+
+  if (user.token_expires_at < new Date()) {
+    req.session.flash = {
+      message: 'Token is expired',
+      type: 'error'
+    }
+
+    return res.redirect('/forgot-password');
+  }
+
+  user.password = await bcrypt.hash(req.body.password, 12);
+  user.token = null;
+  user.token_expires_at = null;
+  await user.save();
+
+  req.session.flash = {
+    message: 'Password reset successfully',
     type: 'success'
   }
 
