@@ -1,6 +1,5 @@
 {%  layout 'shop-layout.liquid' %}
 
-
 {% block styles %}
   <link rel="stylesheet" href="/shop/css/cart.css"/>
   <link rel="stylesheet" href="/shop/css/form.css"/>
@@ -8,7 +7,8 @@
 
 {% block content %}
 
-<div id="cart-app"></div>
+  {% if cartItems.length > 0 %}
+    <div id="cart-app"></div>
 
     <table class="cart__table">
       <thead class="cart__table-header">
@@ -45,6 +45,9 @@
         <button class="btn btn--primary">Checkout</button>
       </div>
     </div>
+  {% else %}
+    <h1 class="center">No items in cart</h1>
+  {% endif %}
 {% endblock %}
 
 {% block javascript %}

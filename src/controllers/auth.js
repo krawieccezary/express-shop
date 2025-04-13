@@ -5,6 +5,8 @@ const crypto = require('crypto');
 const { sendMail } = require('../utils/transporter');
 const User = require('../models/User');
 const UserRoles = require("../enums/userRoles");
+const Cart = require('../models/Cart');
+const CartItem = require('../models/CartItem');
 
 exports.getLogin = (req, res, next) => {
   return res.render('shop/auth/login', {
@@ -20,7 +22,7 @@ exports.getSignup = (req, res, next) => {
 
 exports.postLogin = async (req, res, next) => {
   const user = await User.findOne({ where: { email: req.body.email }});
-  
+
   if (!user) {
     req.session.flash = {
       message: 'Email or password is incorrect',
@@ -32,24 +34,49 @@ exports.postLogin = async (req, res, next) => {
 
   const isPasswordCorrect = await bcrypt.compare(req.body.password, user.password);
 
-  if (isPasswordCorrect) {
-    req.session.isUserAdmin = user.isAdmin();
-    req.session.user = user.toJSON();
-
+  if (!isPasswordCorrect) {
     req.session.flash = {
-      message: 'Success login',
-      type: 'success'
+      message: 'Email or password is incorrect',
+      type: 'error'
     }
-    
-    return res.redirect('/');
+  
+    return res.redirect('/login');
   }
+
+  let cart = await Cart.findOne({ where: { userId: user.id }});
+
+  if (!cart) {
+    cart = await Cart.create({ userId: user.id });
+  }
+
+  if (req.session.cartItems) {
+    await CartItem.destroy({
+      where: {
+          cartId: cart.id
+      }
+    });
+    
+    req.session.cartItems.forEach(item => {
+      CartItem.create({
+        cartId: cart.id,
+        productId: item.productId,
+        quantity: item.quantity,
+        price: item.price
+      });
+    });
+  }
+
+  await cart.save();
+
+  req.session.isUserAdmin = user.isAdmin();
+  req.session.user = user.toJSON();
 
   req.session.flash = {
-    message: 'Email or password is incorrect',
-    type: 'error'
+    message: 'Success login',
+    type: 'success'
   }
-
-  return res.redirect('/login');
+  
+  return res.redirect('/');
 }
 
 exports.postSignup = async (req, res, next) => {

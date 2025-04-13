@@ -80,7 +80,7 @@ CartItem.belongsTo(Product);
       currentPath: req.path,
       user: req.session?.user,
       isUserAdmin: req.session?.isUserAdmin,
-      cartItemsQuantity: req.session?.cartItemsQuantity
+      cartItemsQuantity: req.session?.cartItemsQuantity ?? 0
     };
 
     next();

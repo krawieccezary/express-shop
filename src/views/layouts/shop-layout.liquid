@@ -16,10 +16,7 @@
     <header class="main-header">
       <nav class="main-header__nav">
         <ul class="main-header__nav-items">
-          <li><a class="main-header__nav-item" href="/">Shop</a></li>
-          {% if user and isUserAdmin %}
-            <li><a class="main-header__nav-item main-header__nav-item--active" href="/admin">Admin</a></li>
-          {% endif %}
+          <li><a class="main-header__nav-item" href="/">Home</a></li>
         </ul>
       </nav>
       <nav class="main-header__nav">
@@ -30,6 +27,9 @@
                 <i class="fa-solid fa-user"></i>
                 <ul class="main-header__submenu">
                   <li class="main-header__submenu-item"><a class="main-header__submenu-link" href="/profile">Profile</a></li>
+                  {% if user and isUserAdmin %}
+                    <li class="main-header__submenu-item"><a class="main-header__submenu-link" href="/admin">Admin Panel</a></li>
+                  {% endif %}
                   <li class="main-header__submenu-item">
                     <form action="/logout" method="POST">
                       <button class="btn--link main-header__submenu-link" type="submit">Logout</button>

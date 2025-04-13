@@ -21,20 +21,23 @@ exports.getProductDetails = async (req, res, next) => {
 }
 
 exports.getCart = async (req, res, next) => {
-  if (!req.session.user) {
-    return res.redirect('/login');
+  let cart = null;
+  let cartItems = req.session?.cartItems;
+
+  if (req.session.user) {
+    cart = await Cart.findOne({ where: { userId: req.session.user.id } });
+    cartItems = await cart.getCartItems({
+      include: [{ model: Product }]
+    });
+
+    cart = cart.toJSON();
+    cartItems = cartItems.map(cartItem => cartItem.toJSON());
   }
 
-  const cart = await Cart.findOne({ where: { userId: req.session.user.id } });
-  const cartItems = await cart.getCartItems({
-    include: [{ model: Product }]
-  });
-  console.dir(cartItems);
-  console.log(Object.getOwnPropertyNames(Object.getPrototypeOf(cartItems[0])));
   return res.render('shop/cart', {
     pageTitle: 'Cart',
-    cart: cart.toJSON(),
-    cartItems: cartItems.map(cartItem => cartItem.toJSON())
+    cart,
+    cartItems
   })
 }
 
@@ -45,15 +48,44 @@ exports.getProfile = (req, res, next) => {
 }
 
 exports.addToCart = async (req, res, next) => {
-  const userId = req.session.user.id;
-  const user = await User.findByPk(userId);
-  
+  const userId = req.session?.user?.id;
   const product = await Product.findByPk(req.body.productId);
 
   if (!product) {
     return res.status(404).json({ message: 'Product not found' });
   }
 
+  if (!userId) {
+    let cartItems = req.session?.cartItems;
+
+    if (!cartItems) {
+      cartItems = [];
+    }
+    
+    const cartItemIndex = cartItems.findIndex(item => item.productId === product.id);
+
+    if (cartItemIndex !== -1) {
+      cartItems[cartItemIndex].quantity++;
+    } else {
+      cartItems.push({ 
+        product: product.toJSON(),
+        productId: product.id, 
+        price: product.price,
+        quantity: 1
+      });
+
+      req.session.cartItems = cartItems;
+    }
+
+    const cartItemsQuantity = cartItems.reduce((total, item) => {
+      return total + item.quantity;
+    }, 0);
+
+    return res.status(201).json({ cartItemsQuantity });
+  }
+
+  const user = await User.findByPk(userId);
+  
   let cart = await user.getCart({
     include: [{ model: CartItem }]
   });
