@@ -10,6 +10,8 @@ const frontRoutes = require('./routes/shop');
 const authRoutes = require('./routes/auth');
 const errorController = require('./controllers/error');
 
+const shopApiRoutes = require('./routes/api/shop');
+
 const database = require('./utils/database');
 const session = require('./utils/session');
 const sessionMiddleware = require('./middleware/sessionMiddleware');
@@ -97,6 +99,8 @@ CartItem.belongsTo(Product);
   app.use('/admin', authorize('admin'), adminRoutes);
   app.use(frontRoutes);
   app.use(authRoutes);
+
+  app.use('/api/shop', shopApiRoutes);
 
   app.use('/', errorController.get404);
 

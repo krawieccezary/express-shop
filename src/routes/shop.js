@@ -10,6 +10,4 @@ router.get('/product/:id', shopController.getProductDetails);
 router.get('/cart', shopController.getCart);
 router.get('/profile', authorize('user'), shopController.getProfile)
 
-router.post('/cart', shopController.addToCart);
-
 module.exports = router;

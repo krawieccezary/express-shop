@@ -16,6 +16,7 @@
   "dependencies": {
     "@fortawesome/fontawesome-free": "^6.7.1",
     "@vitejs/plugin-vue": "^5.2.1",
+    "axios": "^1.9.0",
     "bcrypt": "^5.1.1",
     "body-parser": "^1.20.3",
     "connect-session-sequelize": "^7.1.7",

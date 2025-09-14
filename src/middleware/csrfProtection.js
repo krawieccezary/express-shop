@@ -3,7 +3,7 @@ const Tokens = require('csrf');
 module.exports = (req, res, next) => {
   const tokens = new Tokens();
   
-  if (req.method === 'GET' && !req.path.match(/\.(js|css|png|jpg|jpeg|gif|svg|ico|woff2?|ttf|eot)$/i)) {
+  if (req.method === 'GET' && !req.path.match(/\.(js|json|css|png|jpg|jpeg|gif|svg|ico|woff2?|ttf|eot)$/i)) {
     const secret = tokens.secretSync();
     const token = tokens.create(secret);
 

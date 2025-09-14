@@ -1,10 +1,12 @@
 export default class ApiClient {
+  static #BASE_URL = 'api';
+  
   static get(url) {
-    return fetch(url).then(response => response.json());
+    return fetch(`${ApiClient.#BASE_URL}/${url}`).then(response => response.json());
   }
 
   static post(url, data, csrfToken) {
-    return fetch(url, {
+    return fetch(`${ApiClient.#BASE_URL}${url}`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

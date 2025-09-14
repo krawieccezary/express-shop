@@ -6,11 +6,9 @@
 {% endblock %}
 
 {% block content %}
-
-  {% if cartItems.length > 0 %}
     <div id="cart-app"></div>
 
-    <table class="cart__table">
+    {% comment %} <table class="cart__table">
       <thead class="cart__table-header">
         <tr>
           <th></th>
@@ -45,13 +43,9 @@
         <button class="btn btn--primary">Checkout</button>
       </div>
     </div>
-  {% else %}
-    <h1 class="center">No items in cart</h1>
-  {% endif %}
+    <h1 class="center">No items in cart</h1> {% endcomment %}
 {% endblock %}
 
 {% block javascript %}
-
-{% comment %} <script type="module" src="http://localhost:5173/vue/cart.js"></script> {% endcomment %}
   <script type="module" src="{{ '/vue/cart.js' |  asset_url }}"></script>
 {% endblock %}
